@@ -58,6 +58,11 @@ tags: [moc, jainism, tattvartha-sutra]
 
 [[Ahimsa]]
 
+## Three traditions compared
+
+- [[Three Traditions Compared]] - where Digambara, Svetambara and Kanji Swami agree and differ
+- [[Digambara Perspective]] · [[Svetambara Perspective]] · [[Kanji Swami]] · [[Kundakunda]] · [[Samaysar]]
+
 ## Study
 
 - [[Key Sutras]] - the aphorisms worth memorising
