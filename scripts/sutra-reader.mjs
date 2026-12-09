@@ -1,4 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { devanagari } from "./devanagari.mjs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 
 export function references(label) {
   return label.split(" · ").flatMap(part => {
@@ -46,20 +47,30 @@ export function buildReader(corpus, chapters, nodes, edges, notePath) {
   for (const node of nodes.slice(0,7)) associate("1.4",node);
   const dir = "public/sutras";
   mkdirSync(dir,{recursive:true});
-  const bibliography = '<aside id="edition"><h2>About this text</h2><p>'+esc(corpus.edition)+' Sanskrit transcription by '+esc(corpus.digitalEdition)+'. The numbered root sūtras are reproduced in IAST. English reading notes are editorial explanations. Verse numbers follow this edition and may vary elsewhere.</p><p>'+esc(corpus.adaptation)+'</p><a href="'+corpus.source+'">Source transcription</a> · <a href="https://dipal.org/dcv/Tattv%C4%81rtha/">Editions and facsimiles</a> · <a href="'+corpus.licenseUrl+'">Sanskrit dataset © Jayandra Soni 2022 · CC BY-SA 4.0</a></aside>';
+  const bibliography = '<aside id="edition"><h2>About this text</h2><p>'+esc(corpus.edition)+' Sanskrit transcription by '+esc(corpus.digitalEdition)+'. The numbered root sūtras appear in the transcription’s IAST with a generated Devanāgarī rendering. The Sanskrit headings and colophons follow the edition. English subject titles and close readings are editorial. Expand Sarvārthasiddhi for the commentary in source order, including transitional questions leading into the next sūtra. English reading notes are editorial explanations. Verse numbers follow this edition and may vary elsewhere.</p><p>'+esc(corpus.adaptation)+'</p><a href="'+corpus.source+'">Source transcription</a> · <a href="https://dipal.org/dcv/Tattv%C4%81rtha/">Editions and facsimiles</a> · <a href="'+corpus.licenseUrl+'">Sanskrit dataset © Jayandra Soni 2022 · CC BY-SA 4.0</a></aside>';
   const css = 'html{scroll-padding-top:1rem}*{box-sizing:border-box}body{margin:0;background:#f8f6ed;color:#253d32;font:16px/1.6 system-ui,sans-serif}main,header{max-width:780px;margin:auto;padding:1.2rem}header,nav,.jump{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}header,article,aside{border-bottom:1px solid #c4c8b9}a{color:#27593e;text-underline-offset:.22em}h1,h2,.sanskrit{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.05;margin:.3rem 0 1rem}h2{font-size:1.6rem}.sanskrit{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.65;overflow-wrap:anywhere;margin:.4rem 0}.meta,.verse-id{font-size:.85rem;font-weight:650;color:#775736}article{padding:1.35rem .7rem}article:target{background:#e8eee1;border-left:3px solid #527758}.related{display:flex;gap:.6rem;flex-wrap:wrap}.related a{font-size:.9rem}aside{margin:2rem 0;padding:1rem 0}.jump{justify-content:flex-start;margin:1rem 0}.jump a{padding:.25rem .45rem}.note{max-width:65ch}a:focus-visible,summary:focus-visible{outline:3px solid #a25431}';
+  const readings = JSON.parse(readFileSync("scripts/close-readings.json","utf8"));
+  const englishPages = [13,45,72,88,101,115,127,144,161,179];
   chapters.forEach((title,i) => {
     const chapter = i + 1;
+    const commentary = JSON.parse(readFileSync("scripts/sarvarthasiddhi/" + chapter + ".json","utf8"));
+    const english = "https://jainqq.org/explore/011035/" + englishPages[i];
     const verses = Object.entries(corpus.verses).filter(([id]) => id.startsWith(chapter + "."));
     const counts = [33,53,39,42,42,27,39,26,47,9];
     if (verses.length !== counts[i] || verses.some(([id],j) => id !== chapter + "." + (j+1))) throw new Error("Invalid chapter " + chapter);
     const entries = verses.map(([id,sanskrit]) => {
       const links = [...(related.get(id) || [])].map(([key,name]) => '<a href="/#concept-'+key+'">'+esc(name)+'</a>').join(" ");
-      return '<article id="s'+id+'"><a class="verse-id" href="#s'+id+'">Sūtra '+id+'</a><p class="sanskrit" lang="sa-Latn">'+esc(sanskrit)+'</p>'+(glosses[id]?'<p class="note"><strong>Reading note.</strong> '+esc(glosses[id])+'</p>':'')+(links?'<div class="related">In the atlas '+links+'</div>':'')+'</article>';
+      if (!commentary.after[id]) throw Error("Missing commentary at " + id);
+      const reading = readings[id];
+      const discussion = reading ? '<section class="reading"><h3>'+esc(reading[0])+'</h3><p><strong>English rendering.</strong> '+esc(reading[1])+'</p><p>'+esc(reading[2])+' <a href="#p'+reading[3]+'">§'+reading[3]+'</a></p></section>' : '';
+      return '<article id="s'+id+'"><a class="verse-id" href="#s'+id+'">Sūtra '+id+'</a><p class="deva" lang="sa">'+esc(devanagari(sanskrit))+'</p><p class="sanskrit" lang="sa-Latn">'+esc(sanskrit)+'</p>'+discussion+(!reading && glosses[id]?'<p class="note"><strong>Reading note.</strong> '+esc(glosses[id])+'</p>':'')+(links?'<div class="related">In the atlas '+links+'</div>':'')+'<details class="comment"><summary>Pūjyapāda · Sarvārthasiddhi</summary><div lang="sa-Latn">'+commentary.after[id]+'</div></details></article>';
     });
     const jump = verses.map(([id])=>'<a href="#s'+id+'">'+id+'</a>').join("");
     const bookends = '<nav aria-label="Adjacent chapters">'+(chapter>1?'<a href="/sutras/'+i+'">← Chapter '+i+'</a>':'<a href="/#chapters">All chapters</a>')+(chapter<10?'<a href="/sutras/'+(chapter+1)+'">Chapter '+(chapter+1)+' →</a>':'<a href="/">Concept atlas →</a>')+'</nav>';
-    const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+' · Tattvārtha Sūtra</title><style>'+css+'</style></head><body><header><a href="/">❖ Tattvārtha Sūtra</a><a href="/#chapters">All chapters</a></header><main><p class="meta">Chapter '+chapter+' · '+verses.length+' sūtras</p><h1>'+esc(title)+'</h1><p><a href="'+notePath("Chapter "+chapter)+'">Chapter study note</a> · <a href="#edition">Source edition</a></p><details><summary>Jump to a sūtra</summary><div class="jump">'+jump+'</div></details>'+entries.join("")+bookends+bibliography+'</main></body></html>';
+    const apparatus = Object.entries(commentary.notes).map(([n,notes])=>'<p><a href="#p'+n+'">§'+n+'</a> '+notes.map(esc).join(' · ')+'</p>').join('');
+    const end = '<section><h2>Chapter colophon</h2><p lang="sa-Latn">'+esc(commentary.colophon)+'</p></section>' + (apparatus?'<details class="comment"><summary>Soni’s transcription notes</summary>'+apparatus+'</details>':'');
+    const opener = '<details class="comment"><summary>Opening of the commentary</summary><div lang="sa-Latn">'+commentary.opening+'</div></details>';
+    const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+' · Tattvārtha Sūtra</title><style>'+css+' .subject{font:1.45rem Georgia,serif}.deva{font:1.65rem/1.85 Nirmala UI,Noto Sans Devanagari,serif;margin:.6rem 0 0;overflow-wrap:anywhere}.sanskrit{font-size:1.1rem;color:#465d50}.comment{margin:1rem 0;padding:.75rem 1rem;border-left:2px solid #a5b6a4;background:#edf0e6}.comment summary{cursor:pointer;font-weight:600}.para,.stanza{margin:.8rem 0;overflow-wrap:anywhere}.line{display:block}.reading{border-top:1px solid #d6d8cb;margin-top:1rem}.reading h3{font:1.4rem Georgia,serif}.para:target{background:#fff4c7}h1{font-size:clamp(2.4rem,5vw,3.7rem)}</style></head><body><header><a href="/">❖ Tattvārtha Sūtra</a><a href="/#chapters">All chapters</a></header><main><p class="meta">Chapter '+chapter+' · '+verses.length+' sūtras</p><h1 lang="sa-Latn">'+esc(commentary.head)+'</h1><p class="subject">'+esc(title)+'</p><p><a href="'+notePath("Chapter "+chapter)+'">Chapter overview</a> · <a href="'+english+'">J. L. Jaini’s English edition ↗</a> · <a href="#edition">Source edition</a></p><details><summary>Jump to a sūtra</summary><div class="jump">'+jump+'</div></details>'+opener+entries.join("")+end+bookends+bibliography+'</main></body></html>';
     writeFileSync(dir + "/" + chapter + ".html",html);
   });
 }
