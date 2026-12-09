@@ -13,7 +13,7 @@
   },
   "scripts": {
     "quartz": "./quartz/bootstrap-cli.mjs",
-    "build": "node ./quartz/bootstrap-cli.mjs build -d content -o public && node scripts/inject-switcher.mjs",
+    "build": "node ./quartz/bootstrap-cli.mjs build -d content -o public && node scripts/build-atlas.mjs",
     "dev": "node ./quartz/bootstrap-cli.mjs build --serve --watch -d content -o public",
     "sync": "node scripts/sync-vault.mjs",
     "docs": "npx quartz build --serve -d docs",

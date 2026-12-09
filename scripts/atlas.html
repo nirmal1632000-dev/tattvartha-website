@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf7ed"><title>Tattvārtha Sūtra · Concept atlas</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f6ed;color:#233a32;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1180px,94%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #c9cbbd}header strong{font:600 20px Georgia}header span{color:#a05b32;margin-right:8px}a{color:#20533f;text-underline-offset:4px}nav a{margin-left:18px}.intro{padding:34px 0 22px}.intro h1{font:normal clamp(44px,7vw,88px)/1.1 Georgia,serif;letter-spacing:-.055em;margin:0}.intro p{margin:8px 0;color:#4e6057}.section-label{font:600 12px/1.6 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#795336}.picks{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px}button,.pick{font:inherit;color:inherit;cursor:pointer}.pick{padding:6px 14px;border:1px solid #bdc5b7;border-radius:20px;text-decoration:none;background:#fffdf5}.pick[aria-current=true]{background:#254e40;color:white}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);border:1px solid #bbc6b7;border-radius:16px;overflow:hidden;background:#fffdf6}.field{background-color:#e9eee4;background-image:radial-gradient(#b7c7b6 .85px,transparent .85px);background-size:15px 15px;padding:24px;display:flex;flex-direction:column}.field h2,.reader h2,#chapters h2{font:normal 30px Georgia;margin:4px 0 12px}.network{display:grid;grid-template-columns:minmax(80px,1fr) 24px minmax(145px,1.4fr);align-items:center;flex:1}.focus{background:#245442;color:#fff;text-align:center;border-radius:50%;aspect-ratio:1;max-width:155px;width:100%;justify-self:end;display:grid;align-content:center;box-shadow:inset 0 0 0 6px #245442,inset 0 0 0 7px #739684}.focus b,.endpoint b{font:normal clamp(19px,2.4vw,29px) Georgia}.focus small,.endpoint small{display:block}.bridge{border-top:2px solid #688a78}.branch{position:relative;padding:5px 0 5px 22px}.branch:before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:2px solid #688a78}.branch:first-child:before{top:50%}.branch:last-child:before{bottom:50%}.branch:after{content:'';position:absolute;left:0;top:50%;width:22px;border-top:2px solid #688a78}.endpoint{display:block;border:1px solid #adbfae;background:#fafbf3;padding:9px 13px;border-radius:9px;text-decoration:none;color:#203d30}.endpoint small{font-size:12px;color:#425c4a}.endpoint:hover,.pick:hover,.chapter:hover{background:#dedfc7;color:#1e3429}.reader{padding:clamp(20px,3vw,36px)}.reader h2{font-size:42px;margin-top:8px}.reader h3{font:normal 22px Georgia}.reader p{margin:12px 0 22px}.links{display:flex;gap:15px;flex-wrap:wrap}.links a{font-weight:600}#chapters{margin:36px 0}.chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px}.chapter{display:flex;gap:16px;align-items:center;padding:12px 4px;border-top:1px solid #c8cec0;text-decoration:none}.chapter span{font:15px Georgia;color:#85582f}.chapter b{font-weight:500}.chapter i{margin-left:auto;font-style:normal}footer{border-top:1px solid #c9cbbd;border-bottom:0;font-size:14px;flex-wrap:wrap;gap:8px}:focus-visible{outline:3px solid #ad542c;outline-offset:3px}@media(max-width:760px){.layout{grid-template-columns:1fr}.field{padding:16px}.chapters{grid-template-columns:1fr}.focus{max-width:125px}.intro{padding-top:24px}.endpoint b{font-size:22px}.network{grid-template-columns:minmax(76px,.8fr) 14px minmax(144px,1.4fr)}header strong{font-size:17px}nav a{font-size:14px;margin-left:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><header><strong><span aria-hidden="true">❖</span> Tattvārtha Sūtra</strong><nav><a href="#chapters">Chapters</a><a href="https://www.wisdomlib.org/jainism/book/tattvartha-sutra-with-commentary">Text ↗</a></nav></header><main><section class="intro"><h1>The concept atlas</h1><p>Explore the seven tattvas and follow their connections through the Tattvārtha Sūtra.</p></section>
+<div class="section-label">Seven tattvas · Sūtra 1.4</div><nav class="picks" aria-label="Seven tattvas" id="picks"></nav><section class="layout" aria-label="Concept explorer"><div class="field"><h2>Connections</h2><div class="network"><div class="focus" id="focusNode"></div><div class="bridge"></div><div id="branches"></div></div></div><article class="reader" aria-live="polite" id="reader"></article></section>
+<section id="chapters"><h2>The ten chapters</h2><div class="chapters">__CHAPTERS__</div></section></main><footer><span>Reading notes are paraphrases. Sūtra numbers follow the linked edition.</span><a href="https://www.wisdomlib.org/jainism/book/tattvartha-sutra-with-commentary">Text and commentary ↗</a></footer>
+<script>
+const nodes = __NODES__;
+const edges = __EDGES__;
+const byId = new Map(nodes.map(node => [node[0], node]));
+const picks = document.getElementById('picks');
+for (const [id,name] of nodes.slice(0,7)) {
+  const link = document.createElement('a');
+  link.className = 'pick'; link.href = '#concept-' + id; link.textContent = name; picks.append(link);
+}
+function render(){
+  if (location.hash === '#chapters' && document.getElementById('branches').children.length) return;
+  const key = location.hash.slice(9);
+  const node = byId.get(key) || byId.get('asrava');
+  const [id,name,meaning,question,explanation,reference,note] = node;
+  for (const link of picks.children) link.setAttribute('aria-current', String(link.hash === '#concept-' + id));
+  document.getElementById('focusNode').innerHTML = '<b>'+name+'</b><small>'+meaning+'</small>';
+  const branches = document.getElementById('branches'); branches.replaceChildren();
+  for (const [from,label,to,verse,inverse] of edges) {
+    if (id !== from && id !== to) continue;
+    const outgoing = id === from;
+    const other = byId.get(outgoing ? to : from);
+    const branch = document.createElement('div'); branch.className = 'branch';
+    const link = document.createElement('a'); link.className = 'endpoint'; link.href = '#concept-' + other[0];
+    link.innerHTML = '<small>'+(outgoing ? label : inverse)+'</small><b>'+other[1]+'</b><small>'+other[2]+' · '+verse+'</small>';
+    branch.append(link); branches.append(branch);
+  }
+  document.getElementById('reader').innerHTML = '<div class="section-label">Sūtra '+reference+'</div><h2>'+name+'</h2><h3>'+question+'</h3><p>'+explanation+'</p><div class="links"><a href="'+note+'">Read the study note →</a></div>';
+}
+window.addEventListener('hashchange',render);render();
+</script></body></html>
