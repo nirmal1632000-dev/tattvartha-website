@@ -1,0 +1,35 @@
+{
+	"nodes": [
+		{"id": "home", "type": "file", "file": "Home.md", "x": 0, "y": -600, "width": 360, "height": 100},
+		{"id": "ch1", "type": "file", "file": "01 - Chapters/Chapter 1 - Faith and Knowledge.md", "x": -800, "y": -300, "width": 320, "height": 90},
+		{"id": "ch2", "type": "file", "file": "01 - Chapters/Chapter 2 - The Soul.md", "x": -400, "y": -300, "width": 320, "height": 90},
+		{"id": "ch3", "type": "file", "file": "01 - Chapters/Chapter 3 - Lower Beings and Hells.md", "x": 0, "y": -300, "width": 320, "height": 90},
+		{"id": "ch4", "type": "file", "file": "01 - Chapters/Chapter 4 - Celestial Beings.md", "x": 400, "y": -300, "width": 320, "height": 90},
+		{"id": "ch5", "type": "file", "file": "01 - Chapters/Chapter 5 - Substances.md", "x": 800, "y": -300, "width": 320, "height": 90},
+		{"id": "ch6", "type": "file", "file": "01 - Chapters/Chapter 6 - Influx.md", "x": -800, "y": -100, "width": 320, "height": 90},
+		{"id": "ch7", "type": "file", "file": "01 - Chapters/Chapter 7 - Vows and Conduct.md", "x": -400, "y": -100, "width": 320, "height": 90},
+		{"id": "ch8", "type": "file", "file": "01 - Chapters/Chapter 8 - Bondage.md", "x": 0, "y": -100, "width": 320, "height": 90},
+		{"id": "ch9", "type": "file", "file": "01 - Chapters/Chapter 9 - Stopping and Shedding.md", "x": 400, "y": -100, "width": 320, "height": 90},
+		{"id": "ch10", "type": "file", "file": "01 - Chapters/Chapter 10 - Liberation.md", "x": 800, "y": -100, "width": 320, "height": 90},
+		{"id": "seven", "type": "file", "file": "02 - Concepts/Seven Tattvas.md", "x": -600, "y": 300, "width": 360, "height": 110},
+		{"id": "gunas", "type": "file", "file": "02 - Concepts/Gunasthana.md", "x": 400, "y": 300, "width": 360, "height": 110}
+	],
+	"edges": [
+		{"id": "e1", "fromNode": "home", "fromSide": "bottom", "toNode": "ch1", "toSide": "top"},
+		{"id": "e2", "fromNode": "home", "fromSide": "bottom", "toNode": "ch2", "toSide": "top"},
+		{"id": "e3", "fromNode": "home", "fromSide": "bottom", "toNode": "ch3", "toSide": "top"},
+		{"id": "e4", "fromNode": "home", "fromSide": "bottom", "toNode": "ch4", "toSide": "top"},
+		{"id": "e5", "fromNode": "home", "fromSide": "bottom", "toNode": "ch5", "toSide": "top"},
+		{"id": "e6", "fromNode": "home", "fromSide": "bottom", "toNode": "ch6", "toSide": "top"},
+		{"id": "e7", "fromNode": "home", "fromSide": "bottom", "toNode": "ch7", "toSide": "top"},
+		{"id": "e8", "fromNode": "home", "fromSide": "bottom", "toNode": "ch8", "toSide": "top"},
+		{"id": "e9", "fromNode": "home", "fromSide": "bottom", "toNode": "ch9", "toSide": "top"},
+		{"id": "e10", "fromNode": "home", "fromSide": "bottom", "toNode": "ch10", "toSide": "top"},
+		{"id": "e11", "fromNode": "ch6", "fromSide": "bottom", "toNode": "seven", "toSide": "top"},
+		{"id": "e12", "fromNode": "ch8", "fromSide": "bottom", "toNode": "seven", "toSide": "top"},
+		{"id": "e13", "fromNode": "ch9", "fromSide": "bottom", "toNode": "seven", "toSide": "top"},
+		{"id": "e14", "fromNode": "ch10", "fromSide": "bottom", "toNode": "seven", "toSide": "top"},
+		{"id": "e15", "fromNode": "ch9", "fromSide": "bottom", "toNode": "gunas", "toSide": "top"},
+		{"id": "e16", "fromNode": "ch10", "fromSide": "bottom", "toNode": "gunas", "toSide": "top"}
+	]
+}
