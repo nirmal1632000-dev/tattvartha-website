@@ -9,3 +9,6 @@ private/
 .quartz/
 .vercel
 *.log
+
+.vercel
+.env*
